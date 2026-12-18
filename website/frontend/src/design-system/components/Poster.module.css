@@ -1,0 +1,40 @@
+.poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  /* hairline inside the edge so light posters still read as objects on ink */
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.poster img { width: 100%; height: 100%; object-fit: cover; }
+.hero { border-radius: var(--r-lg); }
+
+.typographic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12% 11%;
+  /* One light source for every poster, the same spotlight as the hero. */
+  background:
+    radial-gradient(110% 60% at 100% 0%, rgb(255 90 54 / 0.2), transparent 62%),
+    linear-gradient(180deg, var(--ink-800), var(--ink-900) 70%);
+  color: var(--paper);
+}
+.title {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero .typographic { font-size: clamp(18px, 2.4vw, 28px); }

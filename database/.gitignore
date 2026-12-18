@@ -1,0 +1,6 @@
+# The dev-sample database and SQLite side files are generated (./database/build_db.sh --dev).
+# sqlite/imdb_movies.db is ignored in the root .gitignore: it is over GitHub's 100 MB limit and holds site accounts.
+sqlite/kinora_dev.db
+sqlite/*.db-wal
+sqlite/*.db-shm
+sqlite/*.building

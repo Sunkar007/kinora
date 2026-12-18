@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T22:06:14.793Z",
+        "reason": "user confirmed: chose the Inter SemiBold wordmark/cover in chat (Kinora brand)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "website/backend/src/main/resources/static/index.html"
+        ],
+        "createdAt": "2026-12-08T22:06:14.818Z",
+        "reason": "direction contract signature: offset Ember 'spotlight' glow behind a hovered/focused poster only (.impeccable/surfaces/website-frontend.md)"
+      }
+    ]
+  }
+}

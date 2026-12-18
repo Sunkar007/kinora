@@ -1,0 +1,105 @@
+/* Kinora design tokens for the dark web app.
+   Brand source: branding/README.md (Ink, Paper, Ember). Values here extend it for the UI. */
+
+:root {
+  /* ---- Brand palette ---- */
+  --ink-950: #0e0e14;
+  --ink-900: #17171f;
+  --ink-850: #1b1b24;
+  --ink-800: #22222c;
+  --ink-700: #33333f;
+  --ink-500: #6b6b78;
+  --ink-400: #8e8e9a;   /* 5.9:1 on ink-950 */
+  --ink-300: #b4b3bc;   /* 9.3:1 on ink-950 */
+  --paper: #f6f5f1;     /* 17.6:1 on ink-950 */
+  --ember: #ff5a36;     /* 6.2:1 on ink-950 */
+  --ember-strong: #ff7352;
+  --ember-tint: rgb(255 90 54 / 0.14);
+  --lagoon: #3fb8b0;
+
+  /* ---- Semantic roles ---- */
+  --bg: var(--ink-950);
+  --surface-1: var(--ink-900);
+  --surface-2: var(--ink-850);
+  --surface-3: var(--ink-800);
+  --line: rgb(246 245 241 / 0.08);
+  --line-strong: rgb(246 245 241 / 0.16);
+  --text: var(--paper);
+  --text-2: var(--ink-300);
+  --text-3: var(--ink-400);
+  --accent: var(--ember);
+  --on-accent: var(--ink-950);   /* Ember buttons carry ink labels (6.2:1), never white */
+  --danger: #ff7a6b;
+
+  /* ---- Type ---- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Figtree", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.875rem;   /* 14 */
+  --text-md: 1rem;       /* 16 */
+  --text-lg: 1.125rem;   /* 18 */
+  --text-xl: 1.25rem;    /* 20 */
+  --text-2xl: 1.75rem;   /* 28 */
+  --text-3xl: 2.5rem;    /* 40 */
+  --display: clamp(2.5rem, 1.8rem + 3vw, 4rem);  /* 40 → 64 */
+
+  /* ---- Space (4 px base) ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+
+  --page-max: 1320px;
+  --gutter: 48px;
+  --header-h: 64px;
+
+  /* ---- Radius ---- */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-full: 9999px;
+
+  /* ---- Elevation: borders first; one soft shadow for floating layers ---- */
+  --shadow-float: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  --shadow-lift: 0 18px 36px -12px rgb(0 0 0 / 0.7);
+  --glow-spotlight: 0 22px 48px -18px rgb(255 90 54 / 0.55);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-hero: 900ms;
+
+  /* ---- Layers ---- */
+  --z-header: 40;
+  --z-sheet: 60;
+  --z-palette: 80;
+  --z-toast: 90;
+}
+
+@media (max-width: 1024px) {
+  :root { --gutter: 32px; }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 20px; --header-h: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-hero: 0ms;
+  }
+}

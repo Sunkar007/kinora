@@ -1,0 +1,7 @@
+.page { padding-top: var(--s-12); }
+.header { display: grid; gap: var(--s-3); padding-bottom: var(--s-10); }
+.title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3rem); line-height: 1.05; letter-spacing: -0.025em; }
+.lede { max-width: 62ch; color: var(--text-2); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
+.count { font-size: var(--text-sm); color: var(--text-2); }
+@media (max-width: 640px) { .page { padding-top: var(--s-8); } }

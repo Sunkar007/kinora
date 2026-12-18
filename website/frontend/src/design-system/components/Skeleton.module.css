@@ -1,0 +1,13 @@
+.skeleton {
+  display: block;
+  border-radius: var(--r-sm);
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(246 245 241 / 0.05) 50%, transparent 70%) var(--surface-2);
+  background-size: 300% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+.card { display: grid; gap: var(--s-2); }
+.poster { aspect-ratio: 2 / 3; width: 100%; border-radius: var(--r-md); margin-bottom: var(--s-1); }

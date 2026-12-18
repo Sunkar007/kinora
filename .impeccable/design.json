@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T22:08:09.069538+00:00",
+  "title": "Design System: Kinora",
+  "extensions": {
+    "colorMeta": {
+      "ember": {
+        "role": "primary",
+        "displayName": "Ember Spotlight",
+        "tonalRamp": [
+          "#3a110a",
+          "#6b1d10",
+          "#a32b15",
+          "#d9401f",
+          "#ff5a36",
+          "#ff7352",
+          "#ffa48c",
+          "#ffe6de"
+        ]
+      },
+      "ember-strong": {
+        "role": "primary",
+        "displayName": "Hot Ember",
+        "tonalRamp": [
+          "#3a110a",
+          "#6b1d10",
+          "#a32b15",
+          "#d9401f",
+          "#ff5a36",
+          "#ff7352",
+          "#ffa48c",
+          "#ffe6de"
+        ]
+      },
+      "ember-tint": {
+        "role": "primary",
+        "displayName": "Ember Haze",
+        "tonalRamp": [
+          "#3a110a",
+          "#6b1d10",
+          "#a32b15",
+          "#d9401f",
+          "#ff5a36",
+          "#ff7352",
+          "#ffa48c",
+          "#ffe6de"
+        ],
+        "canonical": "rgb(255 90 54 / 0.14)"
+      },
+      "ink-950": {
+        "role": "neutral",
+        "displayName": "Projection-Booth Black",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Seat-Row Ink",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "ink-850": {
+        "role": "neutral",
+        "displayName": "Aisle Ink",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "ink-800": {
+        "role": "neutral",
+        "displayName": "Curtain Ink",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "ink-700": {
+        "role": "neutral",
+        "displayName": "Scrollbar Ink",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "ink-500": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "ink-400": {
+        "role": "neutral",
+        "displayName": "Usher Grey",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "ink-300": {
+        "role": "neutral",
+        "displayName": "Dim House Grey",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Screen Paper",
+        "tonalRamp": [
+          "#3f3e3a",
+          "#62615c",
+          "#86847e",
+          "#aaa8a1",
+          "#cdcbc4",
+          "#e4e2dc",
+          "#efeee9",
+          "#f6f5f1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ],
+        "canonical": "rgb(246 245 241 / 0.08)"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "tonalRamp": [
+          "#0e0e14",
+          "#17171f",
+          "#1b1b24",
+          "#22222c",
+          "#33333f",
+          "#6b6b78",
+          "#8e8e9a",
+          "#b4b3bc"
+        ],
+        "canonical": "rgb(246 245 241 / 0.16)"
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Soft Alarm",
+        "tonalRamp": [
+          "#3d1410",
+          "#6b221b",
+          "#a3352a",
+          "#d94e40",
+          "#ff7a6b",
+          "#ff9a8e",
+          "#ffc4bc",
+          "#ffe9e6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero film title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles, person names, movie titles (up to 64px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Rail and section headings; default h1-h4 face."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Overviews and prose."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Card titles, buttons, nav links, menu items."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, group labels, captions; sentence case."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Years, runtimes, ratings, vote counts in tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-float",
+        "value": "0 12px 32px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4)",
+        "purpose": "Menus, toasts, the search palette."
+      },
+      {
+        "name": "glow-spotlight",
+        "value": "0 22px 48px -18px rgb(255 90 54 / 0.55)",
+        "purpose": "Ember glow behind a lifted poster card on hover or focus."
+      },
+      {
+        "name": "poster-hairline",
+        "value": "inset 0 0 0 1px rgb(246 245 241 / 0.08)",
+        "purpose": "Inner edge on every poster so light art reads as an object on Ink."
+      },
+      {
+        "name": "hero-drop",
+        "value": "drop-shadow(0 30px 50px rgb(0 0 0 / 0.55))",
+        "purpose": "Hero posters over backdrops (filter, not box-shadow)."
+      },
+      {
+        "name": "glass-header",
+        "value": "background: rgb(14 14 20 / 0.72); backdrop-filter: blur(16px) saturate(1.3)",
+        "purpose": "Scrolled header only; the mobile tab bar is solid Ink 900."
+      },
+      {
+        "name": "glass-palette",
+        "value": "background: rgb(27 27 36 / 0.86); backdrop-filter: blur(24px) saturate(1.4)",
+        "purpose": "Search palette panel; menus use 0.92 with blur(20px)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Default easing for every state transition."
+      },
+      {
+        "name": "dur-1",
+        "value": "120ms",
+        "purpose": "Press scale, palette option highlight, link underline."
+      },
+      {
+        "name": "dur-2",
+        "value": "200ms",
+        "purpose": "Colour/border changes and the spotlight lift."
+      },
+      {
+        "name": "dur-3",
+        "value": "320ms",
+        "purpose": "Header transparent-to-glass transition."
+      },
+      {
+        "name": "spotlight-lift",
+        "value": "translateY(-4px) + glow opacity 0 to 1, 200ms ease-out",
+        "purpose": "Signature poster hover/focus."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97), 120ms",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations 0ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "tab-bar",
+        "value": "767px"
+      },
+      {
+        "name": "header-collapse",
+        "value": "900px"
+      },
+      {
+        "name": "tablet",
+        "value": "1023px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one Ember action per view, e.g. View film.",
+      "html": "<button class=\"ds-btn-primary\">View film</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:9999px;background:var(--ember,#ff5a36);color:var(--ink-950,#0e0e14);font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color 200ms cubic-bezier(.2,.8,.2,1),transform 120ms cubic-bezier(.2,.8,.2,1)}.ds-btn-primary:hover{background:var(--ember-strong,#ff7352)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #ff5a36;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral pill for secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">See all</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:44px;padding:0 20px;border:1px solid rgb(246 245 241 / .08);border-radius:9999px;background:rgb(246 245 241 / .08);color:#f6f5f1;font:500 14px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color 200ms cubic-bezier(.2,.8,.2,1),border-color 200ms cubic-bezier(.2,.8,.2,1)}.ds-btn-secondary:hover{background:rgb(246 245 241 / .14);border-color:rgb(246 245 241 / .16)}.ds-btn-secondary:focus-visible{outline:2px solid #ff5a36;outline-offset:2px}"
+    },
+    {
+      "name": "Pressed Toggle",
+      "kind": "button",
+      "refersTo": "button-toggle-pressed",
+      "description": "Favorite / Watchlist when saved.",
+      "html": "<button class=\"ds-btn-toggle\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 21s-7-4.4-9.3-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.3 6C19 16.6 12 21 12 21z\"/></svg>Favorite</button>",
+      "css": ".ds-btn-toggle{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid rgb(246 245 241 / .08);border-radius:9999px;background:rgb(246 245 241 / .08);color:#f6f5f1;font:500 14px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:all 200ms cubic-bezier(.2,.8,.2,1)}.ds-btn-toggle[aria-pressed=true]{border-color:rgb(255 90 54 / .5);color:#ff5a36;background:rgb(255 90 54 / .14)}.ds-btn-toggle:focus-visible{outline:2px solid #ff5a36;outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Genre and filter chips; selection is a Paper fill.",
+      "html": "<button class=\"ds-chip\">Drama</button><button class=\"ds-chip\" aria-pressed=\"true\">Comedy</button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;margin-right:8px;border:1px solid rgb(246 245 241 / .16);border-radius:9999px;background:transparent;color:#b4b3bc;font:400 14px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:all 200ms cubic-bezier(.2,.8,.2,1)}.ds-chip:hover{color:#f6f5f1;border-color:rgb(246 245 241 / .3)}.ds-chip[aria-pressed=true]{background:#f6f5f1;border-color:#f6f5f1;color:#0e0e14}.ds-chip:focus-visible{outline:2px solid #ff5a36;outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field; Ember border and haze on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input class=\"ds-input\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;width:280px}.ds-field-label{font:500 12px/1.33 Inter,system-ui,sans-serif;letter-spacing:.01em;color:#b4b3bc}.ds-input{height:44px;padding:0 12px;border:1px solid rgb(246 245 241 / .16);border-radius:6px;background:#17171f;color:#f6f5f1;font:400 14px Inter,system-ui,sans-serif;transition:border-color 200ms cubic-bezier(.2,.8,.2,1)}.ds-input::placeholder{color:#8e8e9a}.ds-input:hover{border-color:rgb(246 245 241 / .28)}.ds-input:focus-visible{outline:none;border-color:#ff5a36;box-shadow:0 0 0 3px rgb(255 90 54 / .14)}"
+    },
+    {
+      "name": "Header Search Trigger",
+      "kind": "nav",
+      "refersTo": "header-search",
+      "description": "Pill in the header that opens the command palette.",
+      "html": "<button class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><span>Search films, people</span><kbd class=\"ds-kbd\">⌘K</kbd></button>",
+      "css": ".ds-search{display:flex;align-items:center;gap:8px;width:280px;height:38px;padding:0 6px 0 12px;border:1px solid rgb(246 245 241 / .16);border-radius:9999px;background:rgb(246 245 241 / .05);color:#8e8e9a;font:400 14px Inter,system-ui,sans-serif;cursor:pointer;transition:all 200ms cubic-bezier(.2,.8,.2,1)}.ds-search span{flex:1;text-align:left}.ds-search:hover{border-color:rgb(246 245 241 / .3);background:rgb(246 245 241 / .08);color:#b4b3bc}.ds-search:focus-visible{outline:2px solid #ff5a36;outline-offset:2px}.ds-kbd{height:24px;padding:0 8px;display:grid;place-items:center;border-radius:9999px;background:rgb(246 245 241 / .08);font-size:11px;color:#8e8e9a}"
+    },
+    {
+      "name": "Typographic Poster Card",
+      "kind": "card",
+      "refersTo": "poster",
+      "description": "2:3 poster fallback (Ink gradient, one upper-right Ember light, Figtree title only) with the spotlight lift; the caption title is visually hidden so the title never appears twice.",
+      "html": "<a href=\"#\" class=\"ds-card\" aria-label=\"The Long Night\"><div class=\"ds-frame\"><div class=\"ds-poster\"><span class=\"ds-p-title\">The Long Night</span></div></div><span class=\"ds-card-sub\"><i class=\"ds-dot\"></i>7.8 · 1962</span></a>",
+      "css": ".ds-card{display:grid;gap:12px;width:170px;color:inherit;text-decoration:none;border-radius:12px;font-family:Inter,system-ui,sans-serif}.ds-frame{position:relative;border-radius:12px;isolation:isolate;transition:transform 200ms cubic-bezier(.2,.8,.2,1)}.ds-frame::after{content:'';position:absolute;inset:8% 6% -2%;z-index:-1;border-radius:inherit;box-shadow:0 22px 48px -18px rgb(255 90 54 / .55);opacity:0;transition:opacity 200ms cubic-bezier(.2,.8,.2,1)}.ds-card:hover .ds-frame,.ds-card:focus-visible .ds-frame{transform:translateY(-4px)}.ds-card:hover .ds-frame::after,.ds-card:focus-visible .ds-frame::after{opacity:1}.ds-card:focus-visible{outline:2px solid #ff5a36;outline-offset:4px}.ds-poster{aspect-ratio:2/3;display:flex;flex-direction:column;padding:12% 11%;border-radius:12px;overflow:hidden;font-size:16px;color:#f6f5f1;box-shadow:inset 0 0 0 1px rgb(246 245 241 / .08);background:radial-gradient(110% 60% at 100% 0%,rgb(255 90 54 / .2),transparent 62%),linear-gradient(180deg,#22222c,#17171f 70%)}.ds-p-title{margin-top:auto;font-family:'Figtree',Inter,sans-serif;font-weight:600;font-size:1.45em;line-height:1.02}.ds-card-title{font-size:14px;font-weight:500;color:#b4b3bc;transition:color 200ms}.ds-card:hover .ds-card-title{color:#f6f5f1}.ds-card-sub{display:flex;align-items:center;gap:6px;font:400 12px 'JetBrains Mono',monospace;color:#8e8e9a}.ds-dot{width:5px;height:5px;border-radius:50%;background:#ff5a36}"
+    },
+    {
+      "name": "Ranked Rail Item",
+      "kind": "custom",
+      "refersTo": "rail-ranked",
+      "description": "Right-aligned Figtree rank numeral in Muted Ink (ink-500, large text) in a fixed column beside a poster; turns Ember on hover or focus.",
+      "html": "<a href=\"#\" class=\"ds-rank-item\"><span class=\"ds-rank\" aria-hidden=\"true\">1</span><div class=\"ds-rank-poster\"><span>The Long Night</span></div></a>",
+      "css": ".ds-rank-item{display:grid;grid-template-columns:76px 150px;align-items:start;column-gap:8px;color:#f6f5f1;text-decoration:none;border-radius:12px}.ds-rank{margin-top:4px;font:600 64px/.8 'Figtree',Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;text-align:right;white-space:nowrap;color:#6b6b78;transition:color 200ms cubic-bezier(.2,.8,.2,1)}.ds-rank-item:hover .ds-rank,.ds-rank-item:focus-visible .ds-rank{color:#ff5a36}.ds-rank-item:focus-visible{outline:2px solid #ff5a36;outline-offset:4px}.ds-rank-poster{aspect-ratio:2/3;display:flex;flex-direction:column;padding:12% 11%;border-radius:12px;box-shadow:inset 0 0 0 1px rgb(246 245 241 / .08);background:radial-gradient(110% 60% at 100% 0%,rgb(255 90 54 / .2),transparent 62%),linear-gradient(180deg,#22222c,#17171f 70%)}.ds-rank-poster span{margin-top:auto;font:600 18px/1.08 'Figtree',Inter,sans-serif;letter-spacing:-.02em}"
+    },
+    {
+      "name": "Rating",
+      "kind": "custom",
+      "refersTo": "rating",
+      "description": "Mono score with Ember dot and proportional bar.",
+      "html": "<div class=\"ds-rating\"><span class=\"ds-r-row\"><i class=\"ds-r-dot\"></i><b>8.1</b><small>/10</small><em>412,330 votes</em></span><span class=\"ds-r-bar\"><span style=\"width:81%\"></span></span></div>",
+      "css": ".ds-rating{display:grid;gap:8px;width:240px}.ds-r-row{display:inline-flex;align-items:center;gap:10px;font:400 28px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:#f6f5f1}.ds-r-row b{font-weight:400}.ds-r-dot{width:10px;height:10px;border-radius:50%;background:#ff5a36}.ds-r-row small{font-size:.5em;color:#8e8e9a}.ds-r-row em{font-style:normal;font-size:12px;color:#8e8e9a}.ds-r-bar{display:block;height:3px;border-radius:9999px;background:rgb(246 245 241 / .16);overflow:hidden}.ds-r-bar>span{display:block;height:100%;background:#ff5a36;border-radius:inherit}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Floating confirmation with an Ember text action.",
+      "html": "<div class=\"ds-toast\"><span>Added to Watchlist</span><button class=\"ds-toast-action\">Undo</button></div>",
+      "css": ".ds-toast{display:flex;align-items:center;justify-content:space-between;gap:16px;width:360px;padding:12px 12px 12px 16px;border:1px solid rgb(246 245 241 / .16);border-radius:12px;background:#22222c;color:#f6f5f1;box-shadow:0 12px 32px -8px rgb(0 0 0 / .6),0 2px 6px rgb(0 0 0 / .4);font:400 14px Inter,system-ui,sans-serif}.ds-toast-action{padding:6px 12px;border:0;border-radius:9999px;background:transparent;color:#ff5a36;font-weight:600;cursor:pointer}.ds-toast-action:hover{background:rgb(255 90 54 / .14)}.ds-toast-action:focus-visible{outline:2px solid #ff5a36;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Screening Room",
+    "overview": "The films are the light; the interface is the dark room around them. Every surface is a layer of Ink, separated from the next by tone and a hairline rather than by shadow, and Paper-coloured text sits on top at high contrast. One warm Ember spotlight does all the pointing: the primary action, the focus ring, the rating dot, the pressed toggle, the glow under a lifted poster. Everything else stays neutral so the poster art and backdrops carry the colour.\n\nDensity is that of a catalogue app (rails, grids, detail pages), with two cinematic moments: the home hero, a full-bleed backdrop that falls off from an upper-right light source into Ink, and the movie hero band built the same way. Film titles and page titles are set in Figtree at display sizes; the UI is Inter; every number a viewer might compare (year, runtime, rating, votes) is JetBrains Mono with tabular figures. Glass appears only on floating layers: the scrolled header, the header menus and the search palette.\n\nThe system rejects the category defaults: no blue gradients, no rating doughnuts, no neon edges, no glass on resting panels.",
+    "keyCharacteristics": [
+      "Ink tonal layers (950 / 900 / 850 / 800) with Paper hairlines at 8% and 16%.",
+      "One Ember accent, rationed to roughly 5% of a screen.",
+      "Figtree for titles, Inter for UI, mono for numbers.",
+      "2:3 posters with a 12px corner; a designed typographic poster (Ink, one Ember light, the title) when no image exists.",
+      "Pill-shaped controls; 6px inputs; 12px and 20px containers.",
+      "Motion is short and ease-out (120 / 200 / 320ms); the spotlight lift is the signature."
+    ],
+    "rules": [
+      {
+        "name": "The One Spotlight Rule",
+        "body": "Ember is the only accent and is reserved for the primary action, focus, rating, pressed state and match highlight. It stays at or under about 5% of a screen. Lagoon (brand chart colour) has no UI role.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Label Rule",
+        "body": "Anything filled with Ember or Paper carries an Ink 950 label, never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Selection Rule",
+        "body": "Selection among peers (filter chips, search result tabs) is a solid Paper fill with Ink text; Ember is not used for selection, only for the pressed personal toggles.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Light Source Rule",
+        "body": "Every image-less surface (typographic poster, genre tile, avatar) is Ink tonal layers lit by a single Ember radial from the upper right, the same direction as the hero backdrop falloff. There are no per-title or per-genre hues.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Figtree names things (films, people, pages), Inter operates things, mono counts things. Figtree never appears on a control. The one Figtree figure is the ranked rail's decorative rank numeral, which is an ordinal mark rather than data.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels and group headings are sentence case at 12px with at most +0.01em tracking; there are no uppercase tracked labels above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Panels at rest get tone and a hairline, never a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass-Only-Floats Rule",
+        "body": "Backdrop blur (16 to 24px) is allowed only on the scrolled header, header menus and the search palette with its scrim. The mobile tab bar is fixed chrome and stays solid Ink 900.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do separate surfaces with Ink tone steps and a 1px Paper hairline (8% or 16%).",
+      "Do keep Ember to the primary action, focus ring, rating dot/bar, pressed toggles and match highlights, at about 5% of a screen or less.",
+      "Do put Ink 950 labels on every Ember or Paper fill.",
+      "Do set years, runtimes, ratings and vote counts in JetBrains Mono with tabular figures.",
+      "Do set film, person and page titles in Figtree 600 with -0.025em to -0.03em tracking.",
+      "Do render the typographic poster whenever an image is missing, at the same 2:3 ratio and corner: Ink, one Ember light and the title only, with the card caption's title visually hidden.",
+      "Do light every image-less surface from the upper right with a single Ember radial.",
+      "Do use the 120 / 200 / 320ms ease-out durations, all of which collapse to 0 under reduced motion."
+    ],
+    "donts": [
+      "Don't use blue gradients, rating doughnuts or star rows, or neon edge glows.",
+      "Don't put glass or backdrop blur on resting panels or the mobile tab bar; it belongs only to the scrolled header, menus and palette.",
+      "Don't tint posters, genre tiles or avatars with per-title or per-genre hues.",
+      "Don't add drop shadows to resting cards or panels.",
+      "Don't use white text on Ember.",
+      "Don't set controls or labels in Figtree.",
+      "Don't introduce a second accent colour in the UI; Lagoon is reserved for charts.",
+      "Don't show rail arrows when the track fits without scrolling.",
+      "Don't put uppercase tracked labels or eyebrows above headings."
+    ]
+  }
+}

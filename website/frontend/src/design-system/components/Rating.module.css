@@ -1,0 +1,11 @@
+.rating { display: inline-flex; align-items: center; gap: 6px; color: var(--text); white-space: nowrap; }
+.sm { font-size: var(--text-xs); }
+.lg { font-size: var(--text-2xl); gap: 10px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ember); flex: none; }
+.lg .dot { width: 10px; height: 10px; }
+.outOf { font-size: 0.5em; color: var(--text-3); margin-left: 2px; }
+.votes { font-size: var(--text-xs); color: var(--text-3); margin-left: var(--s-2); }
+.none { color: var(--text-3); font-size: var(--text-xs); }
+
+.bar { display: block; width: 100%; height: 3px; border-radius: var(--r-full); background: var(--line-strong); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--ember); border-radius: inherit; }

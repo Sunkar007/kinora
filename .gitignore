@@ -1,0 +1,18 @@
+# TMDb API key: never commit
+tmdb.key
+*.key
+.env
+.env.*
+
+# Data files: too large for GitHub, and the database also holds site accounts.
+# Download the CSV from Kaggle (documentation/References.md), then run ./database/build_db.sh
+dataset/**/*.csv
+dataset/**/*.zip
+*.db
+*.db-wal
+*.db-shm
+
+# Local files
+.DS_Store
+.claude/
+hook.cache.json

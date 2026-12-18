@@ -1,0 +1,76 @@
+/* min-width: 0 keeps the scrolling track from widening the page (grid items default to content width). */
+.rail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); min-width: 0; }
+
+.head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); }
+.title { font-size: var(--text-xl); letter-spacing: -0.015em; }
+.description { margin-top: 4px; font-size: var(--text-sm); color: var(--text-3); }
+
+.controls { display: flex; align-items: center; gap: var(--s-1); }
+.seeAll {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 var(--s-3); margin-right: var(--s-2);
+  border-radius: var(--r-full);
+  font-size: var(--text-sm); color: var(--text-2); white-space: nowrap;
+  transition: color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
+}
+.seeAll:hover { color: var(--text); background: rgb(246 245 241 / 0.06); }
+.seeAll svg { transition: transform var(--dur-2) var(--ease-out); }
+.seeAll:hover svg { transform: translateX(2px); }
+
+.arrow {
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--text-2);
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), opacity var(--dur-2);
+}
+.arrow:hover:not(:disabled) { background: rgb(246 245 241 / 0.08); color: var(--text); }
+.arrow:disabled { opacity: 0.3; cursor: default; }
+@media (hover: none) { .arrow { display: none; } }
+
+/* The track bleeds to the viewport edge but its first card aligns with the page grid. */
+.track {
+  --inset: max(var(--gutter), calc((100vw - var(--page-max)) / 2));
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(132px, 14vw, 188px);
+  gap: var(--s-5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--inset);
+  padding: var(--s-2) var(--inset) var(--s-6);
+  scrollbar-width: none;
+  /* Without paint containment the off-screen cards still widened the document on mobile. */
+  contain: paint;
+}
+.track::-webkit-scrollbar { display: none; }
+.wide { grid-auto-columns: clamp(220px, 22vw, 280px); }
+.item { scroll-snap-align: start; min-width: 0; }
+
+/* Ranked rail: a large display numeral sits beside each poster; the order is the content. */
+.ranked { grid-auto-columns: clamp(200px, 20vw, 266px); }
+.ranked .item { display: grid; grid-template-columns: clamp(54px, 5vw, 76px) minmax(0, 1fr); align-items: start; column-gap: var(--s-2); }
+.rank {
+  margin-top: var(--s-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(44px, 4vw, 64px);
+  text-align: right;
+  white-space: nowrap;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--ink-500);   /* 3.7:1 on ink-950: large text */
+  transition: color var(--dur-2) var(--ease-out);
+}
+.ranked .item:hover .rank, .ranked .item:focus-within .rank { color: var(--ember); }
+
+@media (max-width: 640px) {
+  .arrow { display: none; }
+  .seeAll { margin-right: calc(var(--s-3) * -1); }
+  .track { gap: var(--s-3); grid-auto-columns: 38vw; }
+  .wide { grid-auto-columns: 64vw; }
+  .title { font-size: var(--text-lg); }
+}

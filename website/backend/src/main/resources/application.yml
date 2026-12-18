@@ -1,0 +1,39 @@
+kinora:
+  # SQLite file built by database/build_db.sh. Override with KINORA_DB_PATH,
+  # e.g. the dev sample: ../../database/sqlite/kinora_dev.db
+  db-path: ${KINORA_DB_PATH:../../database/sqlite/imdb_movies.db}
+  image-base-url: https://image.tmdb.org/t/p
+  tmdb:
+    api-key: ${TMDB_API_KEY:}
+    import: false          # run once with --kinora.tmdb.import=true
+    import-limit: 10000    # most-voted movies to match first
+  home:
+    director-min-films: 3
+
+spring:
+  datasource:
+    # mode=rw: fail fast instead of silently creating an empty database file
+    url: jdbc:sqlite:file:${kinora.db-path}?mode=rw
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 4
+      connection-init-sql: "PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;"
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 14d
+      cookie:
+        same-site: lax
+        http-only: true
+  compression:
+    enabled: true
+    mime-types: application/json,text/css,application/javascript,text/html,image/svg+xml
+
+logging:
+  level:
+    app.kinora: INFO

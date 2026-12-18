@@ -1,0 +1,17 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  padding: var(--s-16) var(--s-6);
+  text-align: center;
+}
+.spot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 0 10px rgb(255 90 54 / 0.08), 0 0 0 22px rgb(255 90 54 / 0.04);
+  margin-bottom: var(--s-4);
+}
+.error .spot { background: var(--danger); }
+.title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1.1; letter-spacing: -0.02em; }
+.body { max-width: 46ch; color: var(--text-2); }
+.action { margin-top: var(--s-3); }
