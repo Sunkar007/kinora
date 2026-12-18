@@ -1,86 +1,123 @@
-# IMDb Movies Dataset – Relational Database Project
+<h1 align="center">Kinora</h1>
 
-**Course:** INF 202 – Database Management Systems 1
-**Assignment:** Final Group Project – Real-World Database Design, Implementation, and SQL-Based Research Analysis
-**Dataset:** IMDb Movies Dataset
-**Source:** Kaggle
-**Tools:** SQLite, DB Browser for SQLite, Miro (ER diagram)
+<p align="center">
+  <b>Find your next film among 85,000+ titles.</b><br>
+  A movie discovery site with a Spring Boot API, a React interface<br>
+  and a normalized SQLite database queried with hand-written SQL.
+</p>
 
----
+![Kinora home page with a featured film and the trending row](documentation/screenshots/home.jpg)
 
-## Project Overview
+## Features
 
-This project turns the **IMDb Movies Dataset from Kaggle**, a flat file of about 85,000 movies with 22 attributes, into a normalized relational database in SQLite. We then use SQL to answer research questions about what drives a movie's success and audience reception.
+- **Browse and filter.** Trending, popular, top rated and upcoming lists, with filters that stay on as you switch between them.
+- **Search.** Full-text search over films and people, with suggestions as you type. Films can be found by English, original or Italian title.
+- **Film and person pages.** Cast, crew, facts, related films and filmographies, all linked to each other.
+- **Your library.** Sign up to keep favorites and a watchlist, and rate films from 1 to 10.
+- **For you.** Recommendations based on the directors, actors and genres of films you liked, each with the reason it was picked.
+- **Profile.** Your rating distribution, favorite genres and the directors you come back to.
+- **Responsive and accessible controls.** Layouts for desktop and phone, and a rating control that works from the keyboard.
 
-The original data is kept in a `raw_data` table, and from it we build a set of related tables: movies, people, roles, genres, countries, languages and production companies, linked through associative tables. The project covers ER modeling, relational schema and key design, functional dependencies and normalization (1NF to BCNF), SQL analysis, relational algebra, views, indexes and transactions. An optional database-connected web application is planned as a bonus.
+## Screenshots
 
-## Run It
+| Film page | Top rated |
+|---|---|
+| ![Interstellar film page with rating, cast and facts](documentation/screenshots/movie.jpg) | ![Top rated films with the filter panel](documentation/screenshots/browse.jpg) |
+| **For you** | **Profile** |
+| ![Personal recommendations, each with a reason](documentation/screenshots/for-you.jpg) | ![Profile with rating histogram and top genres](documentation/screenshots/profile.jpg) |
 
-The Kaggle CSV and the built database are not in this repository because of their size. To recreate them:
+<p align="center">
+  <img src="documentation/screenshots/mobile.jpg" alt="Kinora home page on a phone" width="260">
+</p>
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, React Router, TanStack Query, Motion, CSS Modules |
+| Backend | Java 21, Spring Boot 4, Spring Security, JdbcTemplate |
+| Database | SQLite with FTS5 full-text search |
+| Data | IMDb dataset from Kaggle; posters, photos and English titles from TMDB |
+
+## The database
+
+The source is one flat CSV file. SQL scripts in [`database/sql`](database/sql) split it into related tables:
+
+```mermaid
+erDiagram
+    MOVIE ||--o{ MOVIE_PERSON_ROLE : credits
+    PERSON ||--o{ MOVIE_PERSON_ROLE : "works on"
+    ROLE ||--o{ MOVIE_PERSON_ROLE : as
+    MOVIE ||--o{ MOVIE_GENRE : has
+    GENRE ||--o{ MOVIE_GENRE : groups
+    MOVIE ||--o{ MOVIE_COUNTRY : "made in"
+    COUNTRY ||--o{ MOVIE_COUNTRY : produces
+    MOVIE ||--o{ MOVIE_LANGUAGE : "spoken in"
+    LANGUAGE ||--o{ MOVIE_LANGUAGE : "used in"
+    PRODUCTION_COMPANY |o--o{ MOVIE : makes
+    APP_USER ||--o{ RATING : gives
+    MOVIE ||--o{ RATING : receives
+    APP_USER ||--o{ FAVORITE : saves
+    MOVIE ||--o{ FAVORITE : "saved as"
+    APP_USER ||--o{ WATCHLIST : plans
+    MOVIE ||--o{ WATCHLIST : "planned in"
+```
+
+- **Size:** 85,855 films, 472,904 people and 1,379,928 credits. The whole build takes about 8 seconds.
+- **No ORM.** Every query is plain SQL, including the recommendations, which run in about 0.25 seconds on the full database.
+
+## Run it locally
+
+You need **Java 21**, **Node 20+** and the `sqlite3` command-line tool. Run everything from the project root.
+
+**1. Build a database.** This one uses a small sample of 41 films, so there is nothing to download:
+
+```bash
+./database/build_db.sh --dev
+```
+
+**2. Build the site:**
+
+```bash
+(cd website/frontend && npm ci && npm run build)
+(cd website/backend && ./mvnw -DskipTests package)
+```
+
+**3. Start it** and open http://localhost:8080:
+
+```bash
+(cd website/backend && KINORA_DB_PATH=../../database/sqlite/kinora_dev.db java -jar target/kinora-0.0.1-SNAPSHOT.jar)
+```
+
+### Use the full dataset
+
+The CSV and the full database are too large for this repository.
 
 1. Download the dataset from Kaggle (link in [References.md](documentation/References.md)) and put `IMDb movies.csv` in `dataset/`.
-2. Run `./database/build_db.sh`. It builds `database/sqlite/imdb_movies.db` in a few seconds.
-3. Follow [website/README.md](website/README.md) to build and start the Kinora website.
+2. Run `./database/build_db.sh`.
+3. Start the site as in step 3, without `KINORA_DB_PATH=…`.
 
-To try it without the dataset, run `./database/build_db.sh --dev`, which uses a small sample of 41 films.
+Films show a text poster until you import images with your own free TMDB API key. See [website/README.md](website/README.md#3-posters-and-photos-tmdb).
 
-## Folder Structure
+## Project structure
 
-```
-IMDb Movies Dataset/
-│
-├── README.md                     Project overview (this file)
-│
-├── documentation/
-│   ├── Progress_Report_1.md      Phase 1 report (complete)
-│   ├── Progress_Report_2.md      Phase 2 report (outline)
-│   ├── Final_Report.md           Final report (outline)
-│   ├── Research_Questions.md     Preliminary research questions
-│   ├── Database_Design.md        Initial database design ideas
-│   ├── Normalization.md          Initial FD and normalization notes
-│   ├── Project_Plan.md           Milestones, tasks, risks
-│   └── References.md             Sources and references
-│
-├── database/
-│   ├── raw_data/                 Notes and scripts for the raw_data import
-│   ├── schema/                   Relational schema files
-│   ├── build_db.sh               Builds the SQLite database from the CSV with the scripts in sql/
-│   ├── sql/                      SQL scripts (DDL, transformation, indexes, views, search, app tables)
-│   └── sqlite/                   SQLite database file (.db)
-│
-├── diagrams/                     ER diagram (Miro export)
-├── dataset/                      Original Kaggle CSV file(s)
-├── website/                      Bonus web application "Kinora" (Spring Boot + React), see website/README.md
-├── branding/                     Kinora brand identity: logos (SVG/PNG), app icon, favicon, brand book
-└── presentation/                 Final presentation materials
-```
-
-## Current Progress
-
-| Item | Status |
+| Folder | Contents |
 |---|---|
-| Dataset selected (IMDb Movies Dataset, Kaggle) | Done |
-| Problem domain and objectives | Done |
-| Initial dataset analysis | Done |
-| Initial entities, attributes and relationships | Done |
-| Preliminary research questions | Done |
-| Project structure and documentation | Done |
-| ER diagram, schema, normalization | Next phase |
-| SQL implementation and analysis | Not started |
-| Database build scripts (raw_data import, normalization, indexes, views) | Built from the full Kaggle CSV: 85,855 movies, 472,904 people, 1,379,928 credits, in about 8 seconds |
-| Website (bonus) | Running on the full database, with posters, photos and English titles from TMDb |
+| [`website/frontend`](website/frontend) | React app and design system |
+| [`website/backend`](website/backend) | REST API; also serves the built frontend |
+| [`database`](database) | Build script, SQL scripts and the sample data |
+| [`branding`](branding) | Logo, icon and brand guide |
+| [`documentation`](documentation) | Course reports, database design and the web app plan |
 
-## Planned Milestones
+## Team
 
-1. **Progress Report 1:** dataset selection and database concepts (6 December 2026, submitted)
-2. **Progress Report 2:** ER diagram, relational schema, keys, functional dependencies, normalization (1NF–BCNF), data transformation, SQLite implementation, initial queries
-3. **Final Submission:** final normalized database, complete SQL scripts, research analysis, relational algebra, views, indexes, transactions, conclusions, limitations, future work, presentation
-4. **Bonus (optional):** database-connected web application
+Murat Sungkar, Kenzhebek Abzal and Kultai Ali.
 
-## Final Deliverables (per the project requirements)
+Kinora began as a group project for a database course. Its reports and plan are in [documentation](documentation/README.md).
 
-1. SQLite database file (original data and final relational tables)
-2. ER diagram
-3. SQL script (table creation, data preparation, queries)
-4. Project report (documentation)
-5. Presentation
+## Credits
+
+- Film data: IMDb dataset from Kaggle, listed in [References.md](documentation/References.md).
+- Posters, backdrops and photos, including those in the screenshots, come from [TMDB](https://www.themoviedb.org) and belong to their owners.
+
+This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
