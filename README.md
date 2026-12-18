@@ -43,25 +43,14 @@
 
 The source is one flat CSV file. SQL scripts in [`database/sql`](database/sql) split it into related tables:
 
-```mermaid
-erDiagram
-    MOVIE ||--o{ MOVIE_PERSON_ROLE : credits
-    PERSON ||--o{ MOVIE_PERSON_ROLE : "works on"
-    ROLE ||--o{ MOVIE_PERSON_ROLE : as
-    MOVIE ||--o{ MOVIE_GENRE : has
-    GENRE ||--o{ MOVIE_GENRE : groups
-    MOVIE ||--o{ MOVIE_COUNTRY : "made in"
-    COUNTRY ||--o{ MOVIE_COUNTRY : produces
-    MOVIE ||--o{ MOVIE_LANGUAGE : "spoken in"
-    LANGUAGE ||--o{ MOVIE_LANGUAGE : "used in"
-    PRODUCTION_COMPANY |o--o{ MOVIE : makes
-    APP_USER ||--o{ RATING : gives
-    MOVIE ||--o{ RATING : receives
-    APP_USER ||--o{ FAVORITE : saves
-    MOVIE ||--o{ FAVORITE : "saved as"
-    APP_USER ||--o{ WATCHLIST : plans
-    MOVIE ||--o{ WATCHLIST : "planned in"
-```
+| Tables | What they hold |
+|---|---|
+| `movie`, `production_company` | Films and the company behind each one |
+| `person`, `role`, `movie_person_role` | Who worked on which film, and as what |
+| `genre`, `country`, `language` and their `movie_*` link tables | Many-to-many details of each film |
+| `app_user`, `favorite`, `watchlist`, `rating` | Accounts and personal lists |
+| `movie_image`, `person_image` | Image paths and English titles from TMDB |
+| `movie_fts`, `person_fts` | Full-text search indexes |
 
 - **Size:** 85,855 films, 472,904 people and 1,379,928 credits. The whole build takes about 8 seconds.
 - **No ORM.** Every query is plain SQL, including the recommendations, which run in about 0.25 seconds on the full database.
