@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS app_user (
     email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
     display_name  TEXT NOT NULL,
     password_hash TEXT NOT NULL,                        -- BCrypt hash, never the password
-    created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+    is_admin      INTEGER NOT NULL DEFAULT 0 CHECK (is_admin IN (0, 1))   -- 1 = may add and remove films
 );
 
 CREATE TABLE IF NOT EXISTS favorite (

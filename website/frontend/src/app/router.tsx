@@ -30,6 +30,7 @@ export const router = createBrowserRouter([
       },
       { path: 'profile', lazy: () => import('../pages/ProfilePage').then((m) => ({ Component: m.ProfilePage })) },
       { path: 'for-you', lazy: () => import('../pages/ForYouPage').then((m) => ({ Component: m.ForYouPage })) },
+      { path: 'manage', lazy: () => import('../pages/ManageFilmsPage').then((m) => ({ Component: m.ManageFilmsPage })) },
       { path: 'signin', lazy: () => import('../pages/AuthPage').then((m) => ({ Component: () => <m.AuthPage mode="signin" /> })) },
       { path: 'register', lazy: () => import('../pages/AuthPage').then((m) => ({ Component: () => <m.AuthPage mode="register" /> })) },
       { path: 'about', lazy: () => import('../pages/AboutPage').then((m) => ({ Component: m.AboutPage })) },

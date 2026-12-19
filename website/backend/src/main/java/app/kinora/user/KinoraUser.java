@@ -8,11 +8,13 @@ import java.util.Collection;
 import java.util.List;
 
 /** The signed-in user as Spring Security sees it. */
-public record KinoraUser(long id, String email, String displayName, String passwordHash) implements UserDetails {
+public record KinoraUser(long id, String email, String displayName, String passwordHash, boolean admin)
+        implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+        SimpleGrantedAuthority user = new SimpleGrantedAuthority("ROLE_USER");
+        return admin ? List.of(user, new SimpleGrantedAuthority("ROLE_ADMIN")) : List.of(user);
     }
 
     @Override
@@ -26,10 +28,10 @@ public record KinoraUser(long id, String email, String displayName, String passw
     }
 
     public Me toMe() {
-        return new Me(id, email, displayName);
+        return new Me(id, email, displayName, admin);
     }
 
     /** What the frontend is told about the current user (never the hash). */
-    public record Me(long id, String email, String displayName) {
+    public record Me(long id, String email, String displayName, boolean admin) {
     }
 }

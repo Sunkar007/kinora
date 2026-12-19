@@ -29,8 +29,9 @@ public class UserRepository {
 
     public Optional<KinoraUser> findByEmail(String email) {
         return jdbc.query("""
-                SELECT user_id, email, display_name, password_hash FROM app_user WHERE email = ?
-                """, (rs, n) -> new KinoraUser(rs.getLong(1), rs.getString(2), rs.getString(3), rs.getString(4)),
+                SELECT user_id, email, display_name, password_hash, is_admin FROM app_user WHERE email = ?
+                """, (rs, n) -> new KinoraUser(rs.getLong(1), rs.getString(2), rs.getString(3), rs.getString(4),
+                        rs.getBoolean(5)),
                 email).stream().findFirst();
     }
 

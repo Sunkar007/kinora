@@ -151,7 +151,7 @@ The normalized core follows `documentation/Database_Design.md`. The final key an
 |---|---|
 | `movie_fts`, `person_fts` (FTS5) | Live search over title, original title, description and names |
 | `movie_image`, `person_image` | TMDb image paths, filled by the import step |
-| `app_user (user_id, email UNIQUE, display_name, password_hash, created_at)` | Accounts |
+| `app_user (user_id, email UNIQUE, display_name, password_hash, created_at, is_admin)` | Accounts; `is_admin = 1` may add and remove films |
 | `favorite (user_id, movie_id, added_at)`, `watchlist (…)` | Composite primary keys, foreign keys with `ON DELETE CASCADE` |
 | `app_meta (key, value)` | Dataset snapshot date and similar settings |
 | Views `v_movie_card`, `v_top_rated`, `v_person_credits` | Reusable query blocks, which also count toward the course's "views" requirement |
@@ -229,6 +229,8 @@ database/
 | `GET/PUT/DELETE /api/me/favorites/{movieId}`, `…/watchlist/{movieId}` | Personal lists (PUT adds, DELETE removes) |
 | `GET /api/me/library` | Every favorite, watchlist and rated movie id in one response, for card quick actions |
 | `GET /api/me/ratings`, `PUT/DELETE /api/me/ratings/{movieId}` | The viewer's own 1–10 scores (`rating` table; PUT body `{"score": 8}`) |
+| `GET/POST /api/admin/movies`, `DELETE /api/admin/movies/{id}` | Administrators only. POST adds a film in one transaction across `movie`, its link tables, `person`, `production_company` and the search tables, and returns the rows written to each. Only films added this way (`imdb_title_id` starting with `kn`) can be deleted |
+| `GET /api/admin/movies/options` | Genre, country and language names for the form |
 | `GET /api/me/stats` | Profile numbers: totals, score histogram, top genres and directors of the viewer's films |
 | `GET /api/me/for-you?limit=` | Personal suggestions from favorites and ratings of 7+, each with the liked film it came from |
 

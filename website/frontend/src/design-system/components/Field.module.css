@@ -25,3 +25,4 @@
 .select option { background: var(--ink-900); color: var(--paper); }
 .hint { font-size: var(--text-xs); color: var(--text-3); }
 .error { font-size: var(--text-xs); color: var(--danger); }
+.area { height: auto; min-height: 104px; padding: var(--s-3); line-height: 1.5; resize: vertical; }

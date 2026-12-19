@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import styles from './Field.module.css';
 
 interface FieldProps {
@@ -37,6 +37,25 @@ export function SelectField({ label, children, ...select }: { label: string; chi
       <select id={id} className={`${styles.input} ${styles.select}`} {...select}>
         {children}
       </select>
+    </div>
+  );
+}
+
+/** A labelled multi-line input, same look and error text as TextField. */
+export function TextAreaField({ label, error, hint, ...input }: FieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const id = useId();
+  const msgId = `${id}-msg`;
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id} className={styles.label}>{label}</label>
+      <textarea
+        id={id}
+        className={`${styles.input} ${styles.area}`}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error || hint ? msgId : undefined}
+        {...input}
+      />
+      {(error || hint) && <p id={msgId} className={error ? styles.error : styles.hint}>{error ?? hint}</p>}
     </div>
   );
 }

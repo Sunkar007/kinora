@@ -135,6 +135,8 @@ export interface Me {
   id: number;
   email: string;
   displayName: string;
+  /** May add films and remove the ones added on Kinora. */
+  admin: boolean;
 }
 
 export interface SavedMovie {
@@ -176,4 +178,39 @@ export interface ForYou {
   /** How many liked films the suggestions are based on; 0 means there is nothing to go on yet. */
   basedOn: number;
   items: { movie: MovieCard; because: string | null }[];
+}
+
+/** The "Add a film" form as the API takes it. */
+export interface NewFilm {
+  title: string;
+  year: number | null;
+  releaseDate: string | null;
+  runtime: number | null;
+  description: string;
+  company: string;
+  genres: string[];
+  countries: string[];
+  languages: string[];
+  directors: string[];
+  writers: string[];
+  cast: string[];
+}
+
+export interface SavedFilm {
+  id: number;
+  title: string;
+  /** Rows written to each table by the save. */
+  written: { table: string; rows: number }[];
+}
+
+export interface AddedFilm {
+  id: number;
+  title: string;
+  year: number | null;
+}
+
+export interface FilmOptions {
+  genres: string[];
+  countries: string[];
+  languages: string[];
 }

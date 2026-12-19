@@ -34,7 +34,7 @@ A movie platform where the database is the product: every list (popular, top rat
 ## Capabilities and Constraints
 
 - Pages: Home, Movie details, Search (live suggestions, keyboard navigation), Trending, Popular, Top Rated, Upcoming, Genres, Person pages (actors, directors), Recommendations, Favorites, Watchlist, Advanced filters, Pagination, About.
-- Accounts: register and sign in. Users, favorites and watchlist live in SQLite (`app_user`, `favorite`, `watchlist`) and passwords are stored as BCrypt hashes.
+- Accounts: register and sign in. Users, favorites and watchlist live in SQLite (`app_user`, `favorite`, `watchlist`) and passwords are stored as BCrypt hashes. Accounts with `is_admin = 1` can add films and delete the ones they added.
 - Images: the dataset has none. Posters, backdrops and people photos come **only** from the TMDb API, matched by `imdb_title_id` through an import step that stores image paths in SQLite. This needs a TMDb API key from the team (not yet provided) and TMDb attribution on the site. Movies without a TMDb match need a designed no-image state.
 - The raw CSV is kept unchanged as `raw_data`. All other tables are filled from it by SQL transformation scripts, as the course requires.
 - Interface language: English, matching the data and the project documentation.

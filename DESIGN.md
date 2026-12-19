@@ -296,6 +296,9 @@ Two 32px round buttons (watchlist, favorite) at the poster's upper right, Ink 95
 ### Profile
 Stat tiles (Ink 900, hairline, mono 28px figures), a ten-column score histogram whose most common score is the one Ember bar (the rest Strong Hairline), a genre list with thin Paper share bars, and director chips with avatars.
 
+### Manage films (administrators)
+A single-column form (up to 760px) beside the list of added films; they stack below 1024px. Name lists use a token field: 44px box, Ink 800 tokens with a 32px remove target, suggestions in a floating Ink 850 list. Errors sit under their field, clear on edit, and focus moves to the first one after a failed save. Delete asks for confirmation in place, not in a modal.
+
 ### Command palette
 Glass panel (Ink 850 at 86%, 24px blur), 640px wide, 20px corner, over a blurred dark scrim. 60px input row at 18px, grouped results with 12px labels, 48px option rows whose selection is a Paper 8% fill, Ember match highlights, and a key-hint footer hidden on phones.
 

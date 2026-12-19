@@ -86,7 +86,7 @@ export function Header() {
           </button>
 
           {me.data ? (
-            <AccountMenu name={me.data.displayName} open={menu === 'account'} onToggle={() => setMenu(menu === 'account' ? null : 'account')} />
+            <AccountMenu name={me.data.displayName} admin={me.data.admin} open={menu === 'account'} onToggle={() => setMenu(menu === 'account' ? null : 'account')} />
           ) : (
             <Link to={`/signin?next=${encodeURIComponent(location.pathname + location.search)}`} className={styles.signIn}>
               Sign in
@@ -128,6 +128,7 @@ export function Header() {
             <Link to="/for-you" className={styles.sheetLink}>For you</Link>
             <Link to="/favorites" className={styles.sheetLink}>Favorites</Link>
             <Link to="/ratings" className={styles.sheetLink}>Your ratings</Link>
+            {me.data?.admin && <Link to="/manage" className={styles.sheetLink}>Manage films</Link>}
           </motion.nav>
         )}
       </AnimatePresence>
@@ -135,7 +136,7 @@ export function Header() {
   );
 }
 
-function AccountMenu({ name, open, onToggle }: { name: string; open: boolean; onToggle: () => void }) {
+function AccountMenu({ name, admin, open, onToggle }: { name: string; admin: boolean; open: boolean; onToggle: () => void }) {
   const { logout } = useAuthActions();
   const toast = useToast();
   const navigate = useNavigate();
@@ -160,6 +161,7 @@ function AccountMenu({ name, open, onToggle }: { name: string; open: boolean; on
             <li><Link to="/favorites" className={styles.menuItem}><span>Favorites</span></Link></li>
             <li><Link to="/watchlist" className={styles.menuItem}><span>Watchlist</span></Link></li>
             <li><Link to="/ratings" className={styles.menuItem}><span>Your ratings</span></Link></li>
+            {admin && <li><Link to="/manage" className={styles.menuItem}><span>Manage films</span></Link></li>}
             <li>
               <button
                 className={styles.menuItem}

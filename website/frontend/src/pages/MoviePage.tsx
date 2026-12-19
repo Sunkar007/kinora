@@ -191,8 +191,9 @@ function Facts({ movie }: { movie: MovieDetail }) {
     ['Worldwide gross', formatMoney(movie.worldwideGross)],
     ['User reviews', formatNumber(movie.reviewsFromUsers)],
     ['Critic reviews', formatNumber(movie.reviewsFromCritics)],
-    ['IMDb ID', movie.imdbTitleId],
   ];
+  // Films added on Kinora carry their own "kn" id and have no IMDb page.
+  if (movie.imdbTitleId.startsWith('tt')) rows.push(['IMDb ID', movie.imdbTitleId]);
   return (
     <dl className={styles.facts2}>
       {rows.map(([k, v]) => (

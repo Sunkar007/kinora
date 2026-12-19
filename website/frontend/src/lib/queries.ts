@@ -2,8 +2,8 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, query } from './api';
 import type {
-  Facets, ForYou, GenreSummary, Home, Library, ListKind, Me, MovieCard, MovieDetail, Page, PersonDetail,
-  ProfileStats, RatedMovie, SavedMovie, SearchResults, Suggestions,
+  AddedFilm, Facets, FilmOptions, ForYou, GenreSummary, Home, Library, ListKind, Me, MovieCard, MovieDetail, NewFilm, Page, PersonDetail,
+  ProfileStats, RatedMovie, SavedFilm, SavedMovie, SearchResults, Suggestions,
 } from './types';
 
 export interface BrowseParams {
@@ -184,6 +184,40 @@ export function useRate() {
     onSettled: () => {
       qc.invalidateQueries({ queryKey: LIBRARY });
       refreshPersonal(qc);
+    },
+  });
+}
+
+// ---- Film management (administrators) ----
+
+export const useAddedFilms = (enabled: boolean) =>
+  useQuery({ queryKey: ['admin', 'films'], queryFn: () => api.get<AddedFilm[]>('/api/admin/movies'), enabled });
+
+export const useFilmOptions = (enabled: boolean) =>
+  useQuery({
+    queryKey: ['admin', 'options'],
+    queryFn: () => api.get<FilmOptions>('/api/admin/movies/options'),
+    enabled,
+    staleTime: Infinity,
+  });
+
+/** A new or removed film can show up in any list, count or search, so everything cached is refreshed. */
+export function useAddFilm() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (film: NewFilm) => api.post<SavedFilm>('/api/admin/movies', film),
+    onSuccess: () => void qc.invalidateQueries(),
+  });
+}
+
+export function useDeleteFilm() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => api.del<void>(`/api/admin/movies/${id}`),
+    onSuccess: (_d, id) => {
+      qc.removeQueries({ queryKey: ['movie', id] });
+      // Not awaited: the refetch removes the film's row, and its own onSuccess has to run before that.
+      void qc.invalidateQueries();
     },
   });
 }

@@ -15,6 +15,7 @@
 - **Film and person pages.** Cast, crew, facts, related films and filmographies, all linked to each other.
 - **Your library.** Sign up to keep favorites and a watchlist, and rate films from 1 to 10.
 - **For you.** Recommendations based on the directors, actors and genres of films you liked, each with the reason it was picked.
+- **Film management.** Administrators add films through a form; each film is saved to all its tables in one transaction.
 - **Profile.** Your rating distribution, favorite genres and the directors you come back to.
 - **Responsive and accessible controls.** Layouts for desktop and phone, and a rating control that works from the keyboard.
 
