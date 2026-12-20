@@ -114,7 +114,7 @@ public class UserRepository {
         if (exists == null || exists == 0) return false;
         jdbc.update("""
                 INSERT INTO rating (user_id, movie_id, score) VALUES (?, ?, ?)
-                ON CONFLICT (user_id, movie_id) DO UPDATE SET score = excluded.score, rated_at = datetime('now')
+                ON CONFLICT (user_id, movie_id) DO UPDATE SET score = excluded.score, rated_at = datetime('now', 'localtime')
                 """, userId, movieId, score);
         return true;
     }

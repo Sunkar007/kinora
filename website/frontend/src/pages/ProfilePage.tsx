@@ -11,7 +11,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 import styles from './ProfilePage.module.css';
 
 const monthYear = (sqlDate: string) =>
-  new Date(`${sqlDate.replace(' ', 'T')}Z`).toLocaleDateString('en', { month: 'long', year: 'numeric' });
+  new Date(sqlDate.replace(' ', 'T')).toLocaleDateString('en', { month: 'long', year: 'numeric' });
 
 const hours = (minutes: number) => (minutes < 60 ? `${minutes} min` : `${formatNumber(Math.round(minutes / 6) / 10)} h`);
 
