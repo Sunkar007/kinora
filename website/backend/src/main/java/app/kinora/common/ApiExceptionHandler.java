@@ -1,5 +1,7 @@
 package app.kinora.common;
 
+import org.sqlite.SQLiteErrorCode;
+import org.sqlite.SQLiteException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -35,6 +37,17 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     ProblemDetail conflict(DataIntegrityViolationException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "This conflicts with existing data.");
+    }
+
+    /**
+     * SQLite allows one writer at a time, so a write fails while another program, such as
+     * DB Browser with unsaved changes, holds the lock. Spring matches this handler on the root cause.
+     */
+    @ExceptionHandler(SQLiteException.class)
+    ProblemDetail locked(SQLiteException e) throws SQLiteException {
+        if ((e.getResultCode().code & 0xff) != SQLiteErrorCode.SQLITE_BUSY.code) throw e;
+        return ProblemDetail.forStatusAndDetail(HttpStatus.LOCKED,
+                "Another program is editing the database. Save or cancel the changes there, then try again.");
     }
 
     /** Field-level messages, so forms can show each error next to its input. */
